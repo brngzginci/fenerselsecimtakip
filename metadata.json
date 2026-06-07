@@ -1,0 +1,6 @@
+{
+  "name": "Fenersel Seçim Takip",
+  "description": "Fenerbahçe 2026 seçimlerinde Aziz Yıldırım ve Hakan Safi oylarını ve en güncel sandık sonuçlarını anlık takip edin.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

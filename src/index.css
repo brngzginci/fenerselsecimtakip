@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer utilities {
+  .glow-yellow {
+    box-shadow: 0 0 20px rgba(248, 195, 37, 0.25);
+  }
+  .glow-white {
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+  }
+  .text-glow-yellow {
+    text-shadow: 0 0 8px rgba(248, 195, 37, 0.4);
+  }
+  .text-glow-white {
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+  }
+  .glass-card {
+    background: rgba(18, 24, 41, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .glass-input {
+    background: rgba(10, 14, 26, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .glass-input:focus {
+    border-color: #f8c325;
+    box-shadow: 0 0 10px rgba(248, 195, 37, 0.2);
+    outline: none;
+  }
+}
+
+/* Base resets or custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0e1a;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e2640;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #f8c325;
+}
+
+body {
+  background-color: #0d111d;
+  color: #f3f4f6;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}

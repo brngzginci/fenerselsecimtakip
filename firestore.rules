@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    match /elections/{electionId} {
+      allow read: if true;
+      allow create, update: if isValidElection(request.resource.data);
+      allow delete: if false;
+    }
+  }
+}
+
+function isValidElection(data) {
+  return data.azizYildirimVotes is int && data.azizYildirimVotes >= 0
+    && data.hakanSafiVotes is int && data.hakanSafiVotes >= 0
+    && data.openedBallots is int && data.openedBallots >= 0
+    && data.totalBallots is int && data.totalBallots >= 0
+    && data.voterCount is int && data.voterCount >= 0
+    && data.countingStatus is string && data.countingStatus.size() <= 200
+    && data.logoUrl is string && data.logoUrl.size() <= 1000
+    && data.azizYildirimPhoto is string && data.azizYildirimPhoto.size() <= 1000
+    && data.hakanSafiPhoto is string && data.hakanSafiPhoto.size() <= 1000
+    && data.sourceNote is string && data.sourceNote.size() <= 1000
+    && data.announcements is list
+    && data.tweets is list;
+}

@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "ElectionGlobalState": {
+      "title": "ElectionGlobalState",
+      "description": "Global statistics, votes and feed for the election",
+      "type": "object",
+      "properties": {
+        "logoUrl": {
+          "type": "string"
+        },
+        "azizYildirimPhoto": {
+          "type": "string"
+        },
+        "hakanSafiPhoto": {
+          "type": "string"
+        },
+        "azizYildirimVotes": {
+          "type": "integer"
+        },
+        "hakanSafiVotes": {
+          "type": "integer"
+        },
+        "openedBallots": {
+          "type": "integer"
+        },
+        "totalBallots": {
+          "type": "integer"
+        },
+        "voterCount": {
+          "type": "integer"
+        },
+        "countingStatus": {
+          "type": "string"
+        },
+        "sourceNote": {
+          "type": "string"
+        },
+        "announcements": {
+          "type": "array"
+        },
+        "tweets": {
+          "type": "array"
+        },
+        "updatedAt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "azizYildirimVotes",
+        "hakanSafiVotes",
+        "openedBallots",
+        "totalBallots",
+        "voterCount",
+        "countingStatus",
+        "announcements",
+        "tweets"
+      ]
+    }
+  },
+  "firestore": {
+    "/elections/{electionId}": {
+      "schema": "ElectionGlobalState",
+      "description": "Live election statistics collection"
+    }
+  }
+}
